@@ -1,0 +1,717 @@
+/* ---------------------------------------------------------------------------
+   Tasarım token'ları — kaynak: .claude/skills/gorsel-yon/SKILL.md
+   Renk ve ölçü değerleri yalnızca buradan türetilir.
+--------------------------------------------------------------------------- */
+
+:root {
+  /* zemin */
+  --renk-zemin:        #121316;
+  --renk-panel:        #1A1C20;
+
+  /* kaset gövdesi */
+  --renk-kabuk:        #23262B;
+  --renk-kabuk-ust:    #2C3037;
+  --renk-kabuk-kenar:  #34383F;
+  --renk-pencere:      #0D0E11;
+  --renk-bant:         #3B2E24;
+
+  /* etiket kâğıdı */
+  --renk-etiket:       #E7E1D4;
+  --renk-etiket-alt:   #D5CDBB;
+  --renk-murekkep:     #1B1F2A;
+
+  /* vurgu ve metal */
+  --renk-kirmizi:      #C8322F;
+  --renk-krom:         #8A9099;
+  --renk-krom-sonuk:   #5A6068;
+
+  /* metin */
+  --renk-yazi:         #E4E2DD;
+  --renk-yazi-ikincil: rgba(228, 226, 221, 0.62);
+
+  /* gölge — tek ışık kaynağı, üstten */
+  --golge-temas: 0 1px 0 rgba(0, 0, 0, 0.6);
+  --golge-derin: 0 18px 34px -12px rgba(0, 0, 0, 0.7);
+
+  /* boşluk ölçeği: 4 8 12 16 24 32 48 72 112 */
+  /* yazı ölçeği:   12 13 14 16 18 22 28 38 54 */
+}
+
+/* --------------------------------------------------------------------------
+   Taban
+-------------------------------------------------------------------------- */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  color-scheme: dark;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  background: var(--renk-zemin);
+  color: var(--renk-yazi);
+  font-family: var(--font-govde), system-ui, sans-serif;
+  font-size: 16px;
+  line-height: 1.65;
+  min-height: 100dvh;
+}
+
+/* Gürültü katmanı — sayfadaki tek doku kaynağı */
+.zemin::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.04;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+:focus-visible {
+  outline: 2px solid var(--renk-krom);
+  outline-offset: 3px;
+}
+
+/* --------------------------------------------------------------------------
+   Sayfa iskeleti
+-------------------------------------------------------------------------- */
+
+.sayfa {
+  max-width: 1080px;
+  margin: 0 auto;
+  padding: 48px 16px 112px;
+}
+
+.baslik-alani {
+  padding: 24px 0 48px;
+}
+
+.sayfa-baslik {
+  font-family: var(--font-baslik), sans-serif;
+  font-weight: 700;
+  font-size: 38px;
+  letter-spacing: -0.02em;
+  line-height: 1.08;
+}
+
+.yonerge {
+  margin-top: 12px;
+  color: var(--renk-yazi-ikincil);
+  font-size: 16px;
+  max-width: 34ch;
+}
+
+/* Mekanik sayaç — rakamlar daima daktilo */
+.sayac {
+  margin-top: 24px;
+  font-family: var(--font-etiket), monospace;
+  font-size: 14px;
+  letter-spacing: 0.04em;
+  color: var(--renk-yazi-ikincil);
+}
+
+.sayac-rakam {
+  font-weight: 700;
+  color: var(--renk-yazi);
+}
+
+/* --------------------------------------------------------------------------
+   Çalar — başlığın altında duran küçük kaset teybi.
+   Şarkı yalnızca kullanıcı isteğiyle başlar, asla kendiliğinden değil
+-------------------------------------------------------------------------- */
+
+.calar {
+  margin-top: 24px;
+  max-width: 480px;
+}
+
+/* Kaset görselinin tamamı çal/durdur düğmesidir */
+.calar-kaset {
+  display: block;
+  width: 100%;
+  padding: 0;
+  border: none;
+  background: none;
+  border-radius: 3px;
+  box-shadow: var(--golge-temas), var(--golge-derin);
+  cursor: pointer;
+}
+
+.calar-kaset img {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  height: auto;
+  border-radius: 3px;
+}
+
+/* Durum satırı — çalma bilgisini animasyon değil metin taşır */
+.calar-durum {
+  margin-top: 8px;
+  font-family: var(--font-etiket), monospace;
+  font-size: 13px;
+  letter-spacing: 0.04em;
+  color: var(--renk-yazi-ikincil);
+}
+
+/* Şarkı sözleri — katlanır bölüm, sözler girilince görünür */
+.sozler {
+  margin-top: 12px;
+}
+
+.sozler summary {
+  min-height: 44px;
+  display: flex;
+  align-items: center;
+  font-family: var(--font-etiket), monospace;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--renk-yazi-ikincil);
+  cursor: pointer;
+}
+
+.sozler-metin {
+  margin-top: 4px;
+  white-space: pre-line;
+  font-size: 15px;
+  line-height: 1.7;
+  color: var(--renk-yazi);
+}
+
+/* --------------------------------------------------------------------------
+   Paket listesi — telefonda tek sütun, geniş ekranda çok sütun
+-------------------------------------------------------------------------- */
+
+.paket-listesi {
+  list-style: none;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 32px;
+  align-items: start;
+}
+
+/* Fotoğrafın gerçek genişliği grid sütununu esnetmesin */
+.paket-listesi > li {
+  min-width: 0;
+}
+
+@media (min-width: 720px) {
+  .paket-listesi {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (min-width: 1080px) {
+  .paket-listesi {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+/* --------------------------------------------------------------------------
+   Kaset kutusu anatomisi
+-------------------------------------------------------------------------- */
+
+.kaset-sahne {
+  position: relative;
+  perspective: 900px;
+  /* Kaset görselinin kendi oranı */
+  aspect-ratio: 4 / 3;
+}
+
+/* Kutunun içi — kapak kalkınca görünen kaset.
+   Açıkken dokununca kapağı geri indirir */
+.kaset-govde {
+  position: absolute;
+  inset: 0;
+  padding: 0;
+  background: radial-gradient(
+    120% 90% at 50% 0%,
+    #1f2126 0%,
+    var(--renk-panel) 60%,
+    #15171b 100%
+  );
+  border: 1px solid var(--renk-kabuk-kenar);
+  border-radius: 3px;
+  box-shadow: inset 0 2px 6px rgba(0, 0, 0, 0.55), var(--golge-temas);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font: inherit;
+  cursor: default;
+}
+
+.paket-acik .kaset-govde {
+  cursor: pointer;
+}
+
+/* Kapak — kasetin ön yüzü, menteşesi üstte.
+   Işık üstten: üst kenarda ince parlama, alta doğru koyulaşma */
+.kapak {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  display: block;
+  width: 100%;
+  border: 1px solid var(--renk-kabuk-kenar);
+  border-radius: 3px;
+  background: linear-gradient(
+    to bottom,
+    var(--renk-kabuk-ust) 0%,
+    var(--renk-kabuk) 55%,
+    #1e2126 100%
+  );
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.07),
+    inset 0 -1px 0 rgba(0, 0, 0, 0.5),
+    var(--golge-temas),
+    var(--golge-derin);
+  cursor: pointer;
+  text-align: left;
+  font: inherit;
+  color: inherit;
+  transform-origin: top center;
+  transform-style: preserve-3d;
+  transition: transform 520ms cubic-bezier(0.34, 0.9, 0.3, 1);
+  /* Ton katmanı yalnızca kaset görseliyle karışsın, sayfayla değil */
+  isolation: isolate;
+  overflow: hidden;
+}
+
+/* Kaset görseli kapağın tamamını doldurur */
+.kaset-gorsel {
+  object-fit: cover;
+  border-radius: 3px;
+}
+
+/* Her kasete farklı sönük ton veren karışım katmanı */
+.kaset-ton {
+  position: absolute;
+  inset: 0;
+  border-radius: 3px;
+  mix-blend-mode: color;
+  pointer-events: none;
+}
+
+/* Kapak yüzeyindeki parçalar 90 dereceyi geçince görünmez —
+   geriye kapağın sade plastik içi kalır */
+.kapak > * {
+  backface-visibility: hidden;
+}
+
+.paket-acik .kapak {
+  transform: rotateX(-104deg);
+  pointer-events: none;
+}
+
+/* Etiket — elle yapıştırılmış kâğıt, hafif dönük */
+/* Etiket — görseldeki gömülü yazının üstünü örten yırtık kâğıt.
+   Üstünde daktiloyla kasetin anı sayısı yazar */
+.etiket {
+  position: absolute;
+  top: 14%;
+  left: 9%;
+  right: 9%;
+  height: 24%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-etiket), monospace;
+  font-weight: 700;
+  font-size: 14px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--renk-murekkep);
+  background: linear-gradient(
+    to bottom,
+    #f1ebde 0%,
+    var(--renk-etiket) 55%,
+    var(--renk-etiket-alt) 100%
+  );
+  clip-path: polygon(
+    0% 10%, 3% 3%, 9% 7%, 15% 1%, 22% 6%, 28% 0%, 36% 5%,
+    43% 1%, 50% 6%, 57% 0%, 64% 5%, 71% 1%, 78% 6%, 85% 2%,
+    92% 7%, 97% 3%, 100% 10%, 100% 90%, 96% 97%, 90% 93%,
+    83% 99%, 76% 94%, 69% 100%, 61% 95%, 54% 99%, 47% 94%,
+    40% 99%, 33% 95%, 26% 100%, 19% 95%, 12% 99%, 6% 94%, 0% 91%
+  );
+  filter: drop-shadow(0 1px 1px rgba(0, 0, 0, 0.5));
+  transform: rotate(var(--donus, -0.4deg));
+}
+
+.ton-saka .etiket {
+  background: linear-gradient(
+    to bottom,
+    #e3dccb 0%,
+    var(--renk-etiket-alt) 60%,
+    #c8bfac 100%
+  );
+}
+
+/* Pencere — içinde sarılı bant ruloları, dişli makaralar ve bant şeridi */
+.pencere {
+  position: absolute;
+  left: 13%;
+  right: 13%;
+  bottom: 9%;
+  height: 36%;
+  display: flex;
+  align-items: center;
+  justify-content: space-evenly;
+  background: linear-gradient(to bottom, #08090b, #101216);
+  border-radius: 3px;
+  border: 1px solid rgba(0, 0, 0, 0.8);
+  box-shadow:
+    inset 0 2px 5px rgba(0, 0, 0, 0.8),
+    inset 0 -1px 0 rgba(255, 255, 255, 0.03),
+    0 1px 0 rgba(255, 255, 255, 0.04);
+}
+
+/* İki rulo arasındaki gergin bant */
+.serit {
+  position: absolute;
+  left: 6%;
+  right: 6%;
+  top: 50%;
+  height: 10px;
+  transform: translateY(-50%);
+  background: linear-gradient(
+    to bottom,
+    #2a211a 0%,
+    var(--renk-bant) 40%,
+    #241c15 100%
+  );
+}
+
+/* Rulo + makara bir arada döner merkez */
+.tekerlek {
+  position: relative;
+  width: 46px;
+  height: 46px;
+  display: grid;
+  place-items: center;
+}
+
+/* Sarılı bant rulosu — sol taraf dolu, sağ taraf incelmiş */
+.rulo {
+  position: absolute;
+  width: 62px;
+  height: 62px;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle,
+    #1c150f 20%,
+    var(--renk-bant) 45%,
+    #30261d 70%,
+    #191310 100%
+  );
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.6);
+}
+
+.rulo-kucuk {
+  width: 46px;
+  height: 46px;
+}
+
+/* Krom makara: metal gövde, altı dişli göbek, ortada mil deliği */
+.makara {
+  position: relative;
+  z-index: 1;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle at 50% 38%,
+    #c2c7ce 0%,
+    var(--renk-krom) 35%,
+    #565b63 65%,
+    #2c2f35 100%
+  );
+  border: 1px solid #0a0b0d;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.7);
+}
+
+.makara::before {
+  content: "";
+  position: absolute;
+  inset: 22%;
+  border-radius: 50%;
+  background: repeating-conic-gradient(
+    from 15deg,
+    var(--renk-krom) 0deg 18deg,
+    #0d0e11 18deg 60deg
+  );
+  border: 1px solid #000;
+}
+
+.makara::after {
+  content: "";
+  position: absolute;
+  inset: 40%;
+  border-radius: 50%;
+  background: #0d0e11;
+}
+
+/* Vida, kılavuz deliği ve kırmızı LED artık kaset görselinin içinde geliyor */
+
+/* --------------------------------------------------------------------------
+   İmza an: kapak kalkarken makaralar döner, içerik gecikmeli belirir
+-------------------------------------------------------------------------- */
+
+@keyframes makara-donus {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.paket-acik .kaset-govde .makara {
+  animation: makara-donus 900ms linear;
+}
+
+/* İçerik: yükseklik menteşeyle aynı eğriyle açılır,
+   metin 200ms gecikmeyle sadece opaklıkla gelir — kayma yok */
+.paket-icerik {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 520ms cubic-bezier(0.34, 0.9, 0.3, 1);
+}
+
+/* Kapanırken içerik hızlıca söner, yükseklik kapakla aynı eğriyle iner */
+.paket-icerik-ic {
+  overflow: hidden;
+  visibility: hidden;
+  opacity: 0;
+  transition: opacity 180ms ease, visibility 0s linear 180ms;
+}
+
+.paket-acik .paket-icerik,
+.paket-soru .paket-icerik {
+  grid-template-rows: 1fr;
+}
+
+.paket-acik .paket-icerik-ic,
+.paket-soru .paket-icerik-ic {
+  visibility: visible;
+  opacity: 1;
+  transition: opacity 320ms ease 200ms;
+}
+
+/* --------------------------------------------------------------------------
+   Soru kapısı — kaset, sorusu bilinmeden açılmaz
+-------------------------------------------------------------------------- */
+
+.soru-kutu {
+  margin-top: 16px;
+  padding: 16px;
+  background: var(--renk-panel);
+  border: 1px solid var(--renk-kabuk-kenar);
+  border-radius: 2px;
+}
+
+.soru-metin {
+  font-family: var(--font-etiket), monospace;
+  font-size: 14px;
+  letter-spacing: 0.04em;
+  color: var(--renk-yazi);
+}
+
+.cevap-girisi {
+  margin-top: 12px;
+  width: 100%;
+  min-height: 44px;
+  padding: 8px 12px;
+  font: inherit;
+  font-size: 16px;
+  color: var(--renk-yazi);
+  background: var(--renk-pencere);
+  border: 1px solid var(--renk-kabuk-kenar);
+  border-radius: 2px;
+}
+
+.cevap-girisi::placeholder {
+  color: var(--renk-yazi-ikincil);
+}
+
+.cevap-dugme {
+  margin-top: 12px;
+  min-height: 44px;
+  padding: 8px 24px;
+  font-family: var(--font-etiket), monospace;
+  font-weight: 700;
+  font-size: 14px;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--renk-murekkep);
+  background: var(--renk-etiket);
+  border: none;
+  border-radius: 1px;
+  box-shadow: var(--golge-temas);
+  cursor: pointer;
+}
+
+.cevap-hata {
+  margin-top: 8px;
+  font-size: 14px;
+  color: var(--renk-yazi-ikincil);
+}
+
+/* Çoktan seçmeli şıklar — alt alta, bol dokunma alanlı */
+.secenek-listesi {
+  margin-top: 12px;
+  display: grid;
+  gap: 8px;
+}
+
+.secenek-dugme {
+  min-height: 44px;
+  padding: 10px 14px;
+  text-align: left;
+  font-family: var(--font-etiket), monospace;
+  font-size: 14px;
+  letter-spacing: 0.02em;
+  color: var(--renk-yazi);
+  background: var(--renk-pencere);
+  border: 1px solid var(--renk-kabuk-kenar);
+  border-radius: 2px;
+  cursor: pointer;
+}
+
+/* Yanlış denenen şık: çizilir, soluklaşır, bir daha basılamaz */
+.secenek-yanlis {
+  opacity: 0.4;
+  text-decoration: line-through;
+  cursor: default;
+}
+
+/* Ekranda görünmez ama ekran okuyucuya açık etiket */
+.gorunmez {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.paket-foto {
+  margin-top: 12px;
+}
+
+.paket-foto img {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  height: auto;
+  border: 1px solid var(--renk-kabuk-kenar);
+}
+
+/* Fotoğrafın altındaki ayet — sessiz, ikincil tonda bir dipnot */
+.foto-ayet {
+  margin-top: 8px;
+}
+
+.ayet-metin {
+  font-size: 14px;
+  line-height: 1.6;
+  color: var(--renk-yazi-ikincil);
+}
+
+.ayet-kaynak {
+  margin-top: 4px;
+  font-family: var(--font-etiket), monospace;
+  font-size: 12px;
+  letter-spacing: 0.04em;
+  color: var(--renk-yazi-ikincil);
+}
+
+/* --------------------------------------------------------------------------
+   Kapanış bölümü — hepsi açılınca belirir
+-------------------------------------------------------------------------- */
+
+@keyframes belirme {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.kapanis {
+  margin-top: 112px;
+  text-align: center;
+  animation: belirme 700ms ease both;
+}
+
+.kapanis-baslik {
+  font-family: var(--font-baslik), sans-serif;
+  font-weight: 700;
+  font-size: 28px;
+  letter-spacing: -0.02em;
+  line-height: 1.08;
+}
+
+.kapanis-metin {
+  margin: 16px auto 0;
+  max-width: 44ch;
+  color: var(--renk-yazi-ikincil);
+}
+
+/* --------------------------------------------------------------------------
+   Konfeti — kâğıt kırpıntıları bir kez düşer
+-------------------------------------------------------------------------- */
+
+.konfeti {
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 10;
+}
+
+@keyframes konfeti-dusus {
+  from {
+    transform: translateY(-6vh) rotate(0deg);
+    opacity: 1;
+  }
+  to {
+    transform: translateY(106vh) rotate(var(--kd-donus, 220deg));
+    opacity: 1;
+  }
+}
+
+.konfeti-parca {
+  position: absolute;
+  top: 0;
+  width: 7px;
+  height: 11px;
+  animation: konfeti-dusus var(--kd-sure, 2600ms) linear var(--kd-gecikme, 0ms) both;
+}
+
+/* --------------------------------------------------------------------------
+   Hareket azaltma: tüm animasyon ve geçişler kapanır
+-------------------------------------------------------------------------- */
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+
+  .konfeti {
+    display: none;
+  }
+
+  .kapanis {
+    opacity: 1;
+  }
+}
