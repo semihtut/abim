@@ -1,0 +1,44 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 1080
+PlayResY: 1920
+WrapStyle: 0
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Head,Inter,62,&H00FFFFFF,&H00FFFFFF,&H00D47800,&H00000000,1,0,0,0,100,100,2,0,3,22,0,8,60,60,150,1
+Style: Cap,Inter,58,&H00FFFFFF,&H00FFFFFF,&H40140A05,&H00000000,1,0,0,0,100,100,0,0,3,26,0,2,70,70,330,1
+Style: Tag,Inter,34,&H00F5D46A,&H00FFFFFF,&H00000000,&H80000000,1,0,0,0,100,100,3,0,1,2,2,2,60,60,170,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 1,0:00:00.00,0:00:07.05,Head,,0,0,0,,{\fad(250,200)}SENTINEL → JIRA
+Dialogue: 0,0:00:00.30,0:00:03.40,Cap,,0,0,0,,{\fad(180,120)}Microsoft Sentinel'de her gün\Nyüzlerce incident...
+Dialogue: 0,0:00:03.40,0:00:06.95,Cap,,0,0,0,,{\fad(180,120)}Peki bunlar Jira'ya otomatik\Nticket olarak düşse?
+Dialogue: 1,0:00:07.05,0:00:13.85,Head,,0,0,0,,{\fad(250,200)}MİMARİ
+Dialogue: 0,0:00:07.10,0:00:10.20,Cap,,0,0,0,,{\fad(180,120)}Formül: Incident → Automation Rule\N→ Playbook → Jira Issue
+Dialogue: 0,0:00:10.20,0:00:13.75,Cap,,0,0,0,,{\fad(180,120)}Playbook = Azure Logic App.\NJira'da kaydı o açar.
+Dialogue: 1,0:00:13.85,0:00:20.65,Head,,0,0,0,,{\fad(250,200)}GEREKENLER · AZURE
+Dialogue: 0,0:00:13.90,0:00:17.00,Cap,,0,0,0,,{\fad(180,120)}Sentinel'in açık olduğu\NLog Analytics workspace
+Dialogue: 0,0:00:17.00,0:00:20.55,Cap,,0,0,0,,{\fad(180,120)}Roller: Microsoft Sentinel Contributor\N+ Logic App Contributor
+Dialogue: 1,0:00:20.65,0:00:27.45,Head,,0,0,0,,{\fad(250,200)}GEREKENLER · JIRA
+Dialogue: 0,0:00:20.70,0:00:23.80,Cap,,0,0,0,,{\fad(180,120)}Jira Cloud site URL'i +\Nservis hesabının e-postası
+Dialogue: 0,0:00:23.80,0:00:27.35,Cap,,0,0,0,,{\fad(180,120)}id.atlassian.com'dan API token\N+ proje anahtarı (örn. SOC)
+Dialogue: 1,0:00:27.45,0:00:34.25,Head,,0,0,0,,{\fad(250,200)}ADIM 1 · PLAYBOOK
+Dialogue: 0,0:00:27.50,0:00:30.60,Cap,,0,0,0,,{\fad(180,120)}Logic App oluştur. Tetikleyici:\N"Microsoft Sentinel incident"
+Dialogue: 0,0:00:30.60,0:00:34.15,Cap,,0,0,0,,{\fad(180,120)}Kısayol: Content Hub'daki\NJira playbook şablonunu kur
+Dialogue: 1,0:00:34.25,0:00:44.45,Head,,0,0,0,,{\fad(250,200)}ADIM 2 · JIRA AKSİYONU
+Dialogue: 0,0:00:34.30,0:00:37.40,Cap,,0,0,0,,{\fad(180,120)}Jira connector → "Create a new issue"\N(URL + e-posta + API token)
+Dialogue: 0,0:00:37.40,0:00:40.80,Cap,,0,0,0,,{\fad(180,120)}Eşle: Title → Summary,\NSeverity → Priority
+Dialogue: 0,0:00:40.80,0:00:44.35,Cap,,0,0,0,,{\fad(180,120)}Incident linkini ve entity'leri\NDescription'a ekle
+Dialogue: 1,0:00:44.45,0:00:51.25,Head,,0,0,0,,{\fad(250,200)}ADIM 3 · OTOMASYON
+Dialogue: 0,0:00:44.50,0:00:47.60,Cap,,0,0,0,,{\fad(180,120)}Automation rule: "When incident\Nis created" → Run playbook
+Dialogue: 0,0:00:47.60,0:00:51.15,Cap,,0,0,0,,{\fad(180,120)}Sentinel'e playbook'un resource\Ngroup'u için izin vermeyi unutma
+Dialogue: 1,0:00:51.25,0:01:01.45,Head,,0,0,0,,{\fad(250,200)}ADIM 4 · ÇİFT YÖNLÜ
+Dialogue: 0,0:00:51.30,0:00:54.40,Cap,,0,0,0,,{\fad(180,120)}Jira issue key'ini incident'a\Nyorum olarak yaz
+Dialogue: 0,0:00:54.40,0:00:57.80,Cap,,0,0,0,,{\fad(180,120)}Logic App'in managed identity'sine\NSentinel Responder rolü ver
+Dialogue: 0,0:00:57.80,0:01:01.35,Cap,,0,0,0,,{\fad(180,120)}Jira'da kapanınca: Webhook →\NLogic App → incident Closed
+Dialogue: 1,0:01:01.45,0:01:08.25,Head,,0,0,0,,{\fad(250,200)}TEST ET ✓
+Dialogue: 0,0:01:01.50,0:01:04.60,Cap,,0,0,0,,{\fad(180,120)}Test incident oluştur →\NJira'da ticket'ı gör
+Dialogue: 0,0:01:04.60,0:01:08.15,Cap,,0,0,0,,{\fad(180,120)}Kaydet, paylaş, takip et!\NDaha fazla SOC otomasyonu yolda
+Dialogue: 2,0:00:00.00,0:01:08.50,Tag,,0,0,0,,#MicrosoftSentinel  #Jira  #SOC
